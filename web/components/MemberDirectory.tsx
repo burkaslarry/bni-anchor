@@ -116,7 +116,7 @@ export function MemberDirectory({ members, initialLang = "zh" }: Props) {
                           onError={(e) => {
                             const img = e.currentTarget;
                             img.onerror = null;
-                            img.src = "/images/members/_placeholder.png";
+                            img.src = "/images/members/placeholder.png";
                           }}
                         />
                         <div>
@@ -164,7 +164,7 @@ export function MemberDirectory({ members, initialLang = "zh" }: Props) {
                 onError={(e) => {
                   const img = e.currentTarget;
                   img.onerror = null;
-                  img.src = "/images/members/_placeholder.png";
+                  img.src = "/images/members/placeholder.png";
                 }}
               />
               <div>

@@ -11,7 +11,7 @@ Live site: https://burkaslarry.github.io/bni-anchor/
 
 Example: Judy Chai → `id: "judy-chai"` → photo file `judy-chai.png`.
 
-If the photo is missing, the site shows `_placeholder.png` instead of a broken image.
+If the photo is missing, the site shows `placeholder.png` instead of a broken image.
 
 ## A. Replace / add a photo only (GitHub website)
 
