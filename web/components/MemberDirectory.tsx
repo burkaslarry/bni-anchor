@@ -113,6 +113,11 @@ export function MemberDirectory({ members, initialLang = "zh" }: Props) {
                           height={84}
                           loading="lazy"
                           decoding="async"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            img.onerror = null;
+                            img.src = "/images/members/_placeholder.png";
+                          }}
                         />
                         <div>
                           <div className="badges">
@@ -156,6 +161,11 @@ export function MemberDirectory({ members, initialLang = "zh" }: Props) {
                 alt={active.name}
                 width={120}
                 height={120}
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  img.onerror = null;
+                  img.src = "/images/members/_placeholder.png";
+                }}
               />
               <div>
                 <h2 id="member-title">{active.name}</h2>

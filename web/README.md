@@ -26,7 +26,8 @@ npm run dev
 ```
 
 - Without `MONGODB_URI`, the public site uses `data/members.seed.json` (exported from legacy `js/members.js`).
-- Without Blob token, keep avatars under `public/images/members/` and set `avatarUrl` manually or skip upload.
+- Without Blob token, admin upload still works: the API returns an embedded WebP data URL so Save is not blocked. Create a Vercel Blob store for production URLs.
+- Prefer JPEG/PNG. iPhone HEIC often fails in sharp — export “Most Compatible” first.
 
 Open [http://localhost:3000](http://localhost:3000) and [http://localhost:3000/admin/login](http://localhost:3000/admin/login).
 

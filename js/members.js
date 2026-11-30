@@ -95,6 +95,20 @@ window.BNI_MEMBERS = [
     keywords: "interior design renovation 室內 裝修 citybuild 傢俬 construction"
   },
   {
+    id: "karen-cheung",
+    name: "Karen Cheung",
+    companyZh: "",
+    companyEn: "",
+    professionZh: "商鋪設計及工程",
+    professionEn: "Shop Design & Engineering",
+    category: "construction",
+    introZh: "專注商鋪設計及工程，協助業主與租戶規劃舖位裝潢、工程協調與落地執行，打造實用又吸引的商業空間。",
+    introEn: "Specialises in shop design and engineering—helping owners and tenants plan fit-outs, coordinate works, and deliver practical, inviting commercial spaces.",
+    lookingForZh: ["舖位業主及租戶", "商場物業管理", "室內設計師"],
+    lookingForEn: ["Shop owners and tenants", "Mall property managers", "Interior designers"],
+    keywords: "shop design 商鋪 設計 工程 fit-out retail construction"
+  },
+  {
     id: "joanne-chan",
     name: "Joanne Chan",
     companyZh: "Lazy Tech Co. Ltd.",
@@ -496,6 +510,20 @@ window.BNI_MEMBERS = [
     introZh: "友邦保險顧問，專注個人理財、儲蓄及保障策劃，為家庭與企業客戶提供一站式財富管理。百萬圓桌會終身會員，現任分會網絡統籌。",
     introEn: "An AIA advisor focused on personal wealth, savings and protection. Offers one-stop planning for families and business owners. MDRT life member and chapter web coordinator.",
     keywords: "AIA 保險 insurance MDRT 理財 儲蓄 教育"
+  },
+  {
+    id: "judy-chai",
+    name: "Judy Chai",
+    companyZh: "",
+    companyEn: "",
+    professionZh: "工商舖及住宅代理",
+    professionEn: "Commercial & Residential Property Agency",
+    category: "finance",
+    introZh: "提供工商舖及住宅物業代理服務，協助買家、賣家與租戶配對合適物業，處理睇樓、議價以至成交跟進。",
+    introEn: "Provides commercial and residential property agency services—matching buyers, sellers and tenants, from viewings and negotiation through to completion.",
+    lookingForZh: ["準買家／賣家", "舖位租戶及業主", "按揭及保險轉介夥伴"],
+    lookingForEn: ["Buyers and sellers", "Shop tenants and landlords", "Mortgage and insurance referral partners"],
+    keywords: "property 地產 代理 工商舖 住宅 estate agency 舖位"
   },
   {
     id: "li-ka-wai",
