@@ -67,7 +67,11 @@ export function AdminMemberForm({ member, nextSortOrder }: Props) {
       }
 
       let avatarUrl = form.avatarUrl;
+      let uploadWarning = "";
       if (file && slug) {
+        if (file.size > 12 * 1024 * 1024) {
+          throw new Error("Photo is too large (max 12 MB). Compress or export as JPEG/PNG.");
+        }
         const body = new FormData();
         body.set("file", file);
         body.set("slug", slug);
@@ -82,8 +86,10 @@ export function AdminMemberForm({ member, nextSortOrder }: Props) {
             throw new Error(upText.slice(0, 200) || "Upload failed");
           }
         }
-        const upJson = JSON.parse(upText) as { url?: string };
+        const upJson = JSON.parse(upText) as { url?: string; warning?: string };
+        if (!upJson.url) throw new Error("Upload succeeded but no photo URL was returned");
         avatarUrl = upJson.url;
+        uploadWarning = upJson.warning ?? "";
       }
 
       const websiteUrl = normalizeWebsiteUrl(form.websiteUrl ?? "");
@@ -102,7 +108,9 @@ export function AdminMemberForm({ member, nextSortOrder }: Props) {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(await readApiError(res));
-      setStatus("Saved.");
+      setFile(null);
+      setForm((prev) => ({ ...prev, slug, avatarUrl }));
+      setStatus(uploadWarning ? `Saved. Note: ${uploadWarning}` : "Saved. Photo and profile updated.");
       if (!member) router.push(`/admin/members/${slug}`);
       router.refresh();
     } catch (e) {
@@ -201,13 +209,31 @@ export function AdminMemberForm({ member, nextSortOrder }: Props) {
         Published on public directory
       </label>
       <label>
-        Avatar (auto crop + WebP on upload)
-        <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        Avatar photo (JPEG / PNG preferred; auto crop → 512 WebP)
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/*"
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+        />
       </label>
+      <p className="admin-hint">
+        Tip: iPhone HEIC often fails — in Photos tap Share → Options → Most Compatible (JPEG), then upload.
+        Slug example for Judy: <code>judy-chai</code>.
+      </p>
+      {file ? <p className="admin-hint">Selected: {file.name} ({Math.round(file.size / 1024)} KB)</p> : null}
       {form.avatarUrl ? (
         <p>
-          Current: <a href={form.avatarUrl}>{form.avatarUrl}</a>
+          Current:{" "}
+          {form.avatarUrl.startsWith("data:") ? (
+            <span>embedded WebP ({Math.round(form.avatarUrl.length / 1024)} KB)</span>
+          ) : (
+            <a href={form.avatarUrl}>{form.avatarUrl}</a>
+          )}
         </p>
+      ) : null}
+      {form.avatarUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="admin-avatar-preview" src={form.avatarUrl} alt="" width={96} height={96} />
       ) : null}
       <div className="admin-actions">
         <button type="button" disabled={busy} onClick={save}>
