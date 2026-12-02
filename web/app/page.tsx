@@ -1,6 +1,7 @@
 import { MemberDirectory } from "@/components/MemberDirectory";
 import { listPublishedMembers } from "@/lib/members";
 import { getSiteBanner } from "@/lib/site-banner";
+import Link from "next/link";
 
 export const revalidate = 60;
 
@@ -11,10 +12,10 @@ export default async function HomePage() {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="/" aria-label="BNI Anchor">
+          <Link className="brand" href="/" aria-label="BNI Anchor">
             <img className="brand-logo" src="/images/brand/bni-logo.png" alt="BNI" width={200} height={77} />
             <span className="brand-word">ANCHOR</span>
-          </a>
+          </Link>
         </div>
       </header>
 

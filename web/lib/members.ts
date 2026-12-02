@@ -4,6 +4,8 @@ import type { LegacyMember, Member, MemberInput } from "./types";
 import type { CategoryId } from "./categories";
 
 const COLLECTION = "members";
+// Keep departed members off the public roster even before database cleanup.
+const REMOVED_MEMBER_SLUGS = ["joanne-chan", "andrew-fong"];
 
 function legacyAvatarUrl(slug: string): string {
   return `/images/members/${slug}.png`;
@@ -50,7 +52,7 @@ export async function listPublishedMembers(): Promise<Member[]> {
     const db = await getDb();
     const docs = await db
       .collection<Member>(COLLECTION)
-      .find({ published: true })
+      .find({ published: true, slug: { $nin: REMOVED_MEMBER_SLUGS } })
       .sort({ sortOrder: 1, name: 1 })
       .toArray();
     return docs;

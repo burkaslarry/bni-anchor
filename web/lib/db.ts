@@ -19,7 +19,13 @@ function getClientPromise(): Promise<MongoClient> {
     throw new Error("MONGODB_URI is not set");
   }
   if (!global._mongoClientPromise) {
-    global._mongoClientPromise = new MongoClient(uri).connect();
+    global._mongoClientPromise = new MongoClient(uri, {
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
+    }).connect().catch((error: unknown) => {
+      global._mongoClientPromise = undefined;
+      throw error;
+    });
   }
   return global._mongoClientPromise;
 }

@@ -11,7 +11,7 @@
     "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.8.2",
+    "@vercel/blob": "^2.9.0",
     "jose": "^6.2.15",
     "mongodb": "^7.8.0",
     "next": "16.4.5",
@@ -19,6 +19,11 @@
     "react-dom": "19.3.0",
     "sharp": "^0.35.5",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "^4.6.7"
+    }
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

@@ -1,27 +1,33 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (pending) return;
     setError("");
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-    if (!res.ok) {
-      setError("Login failed. Check ADMIN_PASSWORD and ADMIN_SESSION_SECRET on the server.");
-      return;
+    setPending(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        setError("Login failed. Please check your password and try again.");
+        setPending(false);
+        return;
+      }
+      window.location.replace("/admin");
+    } catch {
+      setError("Unable to connect. Please try again.");
+      setPending(false);
     }
-    router.push("/admin");
-    router.refresh();
   }
 
   return (
@@ -37,7 +43,7 @@ export default function AdminLoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
-        <button type="submit">Sign in</button>
+        <button type="submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
         {error ? <p className="admin-status">{error}</p> : null}
       </form>
     </div>

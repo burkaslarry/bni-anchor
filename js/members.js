@@ -109,33 +109,6 @@ window.BNI_MEMBERS = [
     keywords: "shop design 商鋪 設計 工程 fit-out retail construction"
   },
   {
-    id: "joanne-chan",
-    name: "Joanne Chan",
-    companyZh: "Lazy Tech Co. Ltd.",
-    companyEn: "Lazy Tech Co. Ltd.",
-    professionZh: "商業及家居清潔",
-    professionEn: "Commercial & Home Cleaning",
-    category: "construction",
-    introZh: "Lazy Tech 用心處理鎖碎而不顯眼的煩惱。恆常清潔覆蓋辦公室、24 小時健身中心、普拉提／瑜珈、私人會所、Studio、美容院、補習社及中西醫診所，亦提供除甲醛、裝修後清潔、空間消毒、洗地氈及滅蟲。",
-    introEn: "Lazy Tech handles the unglamorous work that still matters: regular cleaning for offices, 24-hour gyms, pilates/yoga studios, clubs, beauty salons, tutorial centres and clinics, plus formaldehyde removal, post-renovation cleans, disinfection, carpet washing and pest control.",
-    lookingForZh: ["需要恆常清潔的辦公室、健身中心、中西醫診所"],
-    lookingForEn: ["Offices, gyms and clinics that need regular cleaning"],
-    keywords: "cleaning 清潔 lazy gym 健身 家居 商業 除甲醛"
-  },
-  {
-    id: "andrew-fong",
-    instagram: ["matchmakingwatches"],
-    name: "Andrew Fong",
-    companyZh: "Team Richly Limited",
-    companyEn: "Team Richly Limited",
-    professionZh: "手錶買賣",
-    professionEn: "Watch Trading",
-    category: "lifestyle",
-    introZh: "Team Richly Limited 從事手錶買賣，憑十多年鐘錶經驗為專業人士提供選錶、配套及維修方案。",
-    introEn: "Team Richly Limited trades watches and, with more than a decade in the trade, helps clients choose, service and look after timepieces.",
-    keywords: "watch 手錶 鐘錶 matchmaking richly luxury"
-  },
-  {
     id: "joe-li",
     name: "Joe Li",
     companyZh: "木木師傅",
