@@ -5,7 +5,7 @@ import type { CategoryId } from "./categories";
 
 const COLLECTION = "members";
 // Keep departed members off the public roster even before database cleanup.
-const REMOVED_MEMBER_SLUGS = ["joanne-chan", "andrew-fong"];
+const REMOVED_MEMBER_SLUGS = ["joanne-chan", "andrew-fong", "eric-ho", "phoebe-lin", "ada-hau"];
 
 function legacyAvatarUrl(slug: string): string {
   return `/images/members/${slug}.png`;

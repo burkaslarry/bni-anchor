@@ -150,18 +150,6 @@ window.BNI_MEMBERS = [
     keywords: "song music 歌曲 訂製 音樂 wedding 客製"
   },
   {
-    id: "phoebe-lin",
-    name: "Phoebe Lin",
-    companyZh: "MingMingEE Baby Care",
-    companyEn: "MingMingEE Baby Care",
-    professionZh: "催乳及紮肚服務",
-    professionEn: "Lactation & Postpartum Binding",
-    category: "lifestyle",
-    introZh: "MingMingEE Baby Care 為產後媽媽提供催乳及紮肚服務，以專業護理支援哺乳與體質恢復，陪伴家庭渡過產後黃金期。",
-    introEn: "MingMingEE Baby Care supports new mothers with lactation and postpartum binding, helping families through recovery and breastfeeding in the weeks after birth.",
-    keywords: "lactation 催乳 紮肚 產後 baby postpartum 母嬰"
-  },
-  {
     id: "ryan-lau",
     instagram: ["littlebowl_daily", "ryanlph06"],
     name: "Ryan Lau",
@@ -243,18 +231,6 @@ window.BNI_MEMBERS = [
     keywords: "izakaya 居酒屋 台灣 餐飲 pizza 佐敦 restaurant"
   },
   {
-    id: "ada-hau",
-    name: "Ada Hau",
-    companyZh: "Golden Long Food Trading Company Limited",
-    companyEn: "Golden Long Food Trading Company Limited",
-    professionZh: "食品代理及批發",
-    professionEn: "Food Agency & Wholesale",
-    category: "fb",
-    introZh: "Golden Long Food Trading 從事食品代理及批發，為餐飲業及零售客戶供應食材與食品，協助餐廳穩定貨源。",
-    introEn: "Golden Long Food Trading is a food agent and wholesaler, supplying ingredients and products to restaurants and retailers that need a steady source of goods.",
-    keywords: "food wholesale 食品 代理 批發 trading F&B"
-  },
-  {
     id: "kevin-cheung",
     name: "Kevin Cheung",
     companyZh: "",
@@ -277,19 +253,6 @@ window.BNI_MEMBERS = [
     introZh: "從事醫療保健品業務，為客戶引進及供應健康產品，支援日常保健需要。",
     introEn: "Supplies medical and health products, helping clients source wellness goods for everyday care.",
     keywords: "medical health 醫療 保健品 supplement wellness"
-  },
-  {
-    id: "eric-ho",
-    instagram: ["snapfitnesstkw", "nomader_eric"],
-    name: "Eric Ho",
-    companyZh: "Nomader Consultancy Ltd",
-    companyEn: "Nomader Consultancy Ltd",
-    professionZh: "康體會所營運管理",
-    professionEn: "Health Club Operations",
-    category: "medical",
-    introZh: "Nomader Consultancy 從事康體會所營運管理，服務多個健身品牌與分店投資者，涵蓋會籍、私人指導、場地營運及管理顧問。",
-    introEn: "Nomader Consultancy manages health-club operations for gym brands and investors—memberships, personal training, venue operations and management advisory.",
-    keywords: "gym fitness 健身 會所 營運 nomader snap"
   },
   {
     id: "wade-suen",
